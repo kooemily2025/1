@@ -1,0 +1,102 @@
+/* style.css — LinkUp 전체 디자인 (모바일 우선, 860px 이상에서 PC 레이아웃) */
+:root {
+  --bg: #eef1f6; --surface: #fff; --ink: #161b26; --muted: #6b7385; --line: #e3e7ee;
+  --brand: #2e5bff; --alert: #ff4d5e; --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { font-family: "Noto Sans KR", system-ui, sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.5; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.hidden { display: none !important; }
+.grow { flex: 1; min-width: 0; }
+.name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub { color: var(--muted); font-size: 13px; }
+.clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hint { color: var(--muted); padding: 24px 16px; text-align: center; }
+.time { color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+/* 버튼 / 입력 */
+.btn { padding: 10px 16px; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 500; }
+.btn.ghost { background: #e8edff; color: var(--brand); }
+.btn.danger { background: #ffe9ec; color: #d42a3c; }
+.btn.small { padding: 6px 12px; font-size: 13px; }
+.btn.big { padding: 14px 24px; font-size: 16px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); width: 100%; }
+.tag { color: var(--muted); font-size: 13px; padding: 0 8px; }
+
+/* 로그인 */
+.login { height: 100dvh; display: grid; place-items: center; padding: 24px; }
+.login-box { text-align: center; display: grid; gap: 16px; justify-items: center; }
+.wordmark { font-size: 56px; font-weight: 700; letter-spacing: -2px; color: var(--brand); }
+
+/* 앱 레이아웃: 모바일 = 하단 내비 */
+.app { height: 100dvh; display: flex; flex-direction: column-reverse; }
+.nav { display: flex; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.nav button { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 8px 0; font-size: 11px; color: var(--muted); }
+.nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav button.active { color: var(--brand); }
+.panel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; }
+.panel-head h2 { font-size: 20px; }
+.panel-body { flex: 1; overflow-y: auto; }
+
+/* 목록 행 / 아바타 */
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; width: 100%; text-align: left; }
+button.row:hover, .row.on { background: #f3f6fd; }
+.row.static, .row.pick { cursor: default; }
+.avbox { display: flex; }
+.av { width: 44px; height: 44px; border-radius: 50%; background: #dfe5f9; color: var(--brand); display: grid; place-items: center; font-weight: 700; object-fit: cover; flex: none; }
+.av.lg { width: 88px; height: 88px; font-size: 32px; }
+
+/* 친구 추가 / 내 정보 */
+.search { display: flex; gap: 8px; padding: 0 16px 8px; }
+.profile { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.profile.pad { padding: 16px; }
+.field { display: grid; gap: 6px; width: 100%; text-align: left; }
+.idbox { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+
+/* 채팅 화면: 모바일은 전체 화면으로 밀려 들어옴 */
+.chat { position: fixed; inset: 0; z-index: 20; background: var(--bg); transform: translateX(100%); transition: transform .22s ease; }
+body.chat-open .chat { transform: none; }
+.chat-empty { height: 100%; display: none; place-items: center; color: var(--muted); padding: 24px; text-align: center; }
+.chat-room { height: 100%; display: flex; flex-direction: column; }
+.chat-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.icon-btn { font-size: 28px; line-height: 1; padding: 0 8px; }
+.messages { flex: 1; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg { display: flex; gap: 8px; align-items: flex-start; }
+.msg.mine { justify-content: flex-end; }
+.side { display: grid; gap: 2px; max-width: 78%; }
+.sender { font-size: 12px; color: var(--muted); }
+.line { display: flex; align-items: flex-end; gap: 6px; }
+.mine .line { flex-direction: row-reverse; }
+.bubble { padding: 9px 13px; border-radius: var(--radius); background: var(--surface); word-break: break-word; white-space: pre-wrap; }
+.theirs .bubble { border-top-left-radius: 5px; }
+.mine .bubble { background: var(--brand); color: #fff; border-top-right-radius: 5px; }
+.msg .av { width: 36px; height: 36px; font-size: 14px; }
+.composer { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+
+/* 다이얼로그 / 토스트 */
+dialog { border: 0; border-radius: var(--radius); padding: 20px; width: min(92vw, 380px); max-height: 86dvh; margin: auto; }
+dialog::backdrop { background: rgba(10, 15, 30, .45); }
+dialog h2, dialog h3 { margin-bottom: 8px; }
+dialog .input { margin-bottom: 8px; }
+.picklist { max-height: 40dvh; overflow-y: auto; margin: 0 -20px; }
+#toast { position: fixed; top: 12px; left: 50%; transform: translate(-50%, -80px); z-index: 50; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; max-width: 90vw; transition: transform .2s; }
+#toast.show { transform: translate(-50%, 0); }
+
+/* PC: 사이드바 + 목록 + 채팅 */
+@media (min-width: 860px) {
+  .app { flex-direction: row; }
+  .nav { flex-direction: column; justify-content: flex-start; width: 76px; border-top: 0; border-right: 1px solid var(--line); padding-top: 12px; }
+  .nav button { padding: 14px 0; }
+  .panel { flex: none; width: 360px; border-right: 1px solid var(--line); }
+  .chat { position: static; flex: 1; transform: none; }
+  .chat-empty { display: grid; }
+  .chat-empty:not(.hidden) + .chat-room { display: none; }
+  #btn-back { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .chat, #toast { transition: none; } }
