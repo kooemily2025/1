@@ -4,15 +4,27 @@ import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Firebase Console > 프로젝트 설정 > 내 앱(웹)에서 복사한 값으로 교체하세요.
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "여기에_apiKey",
-  authDomain: "여기에_프로젝트ID.firebaseapp.com",
-  projectId: "여기에_프로젝트ID",
-  storageBucket: "여기에_프로젝트ID.appspot.com",
-  messagingSenderId: "여기에_senderId",
-  appId: "여기에_appId",
+  apiKey: "AIzaSyD1vq6L4nuzQH1BJbPgubXQMhA-VKS11Og",
+  authDomain: "link-up-3443e.firebaseapp.com",
+  projectId: "link-up-3443e",
+  storageBucket: "link-up-3443e.firebasestorage.app",
+  messagingSenderId: "289762543997",
+  appId: "1:289762543997:web:17bbc4b530827f1b796414",
+  measurementId: "G-GE4XSJYC33"
 };
 
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
